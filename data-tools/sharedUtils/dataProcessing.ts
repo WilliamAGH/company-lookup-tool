@@ -83,7 +83,7 @@ const utils = {
 	/**
 	 * Maps a string to a valid enum value with fallback using Zod enum validation
 	 */
-	mapToEnum: <T extends z.ZodEnum<[string, ...string[]]>>(
+	mapToEnum: <T extends z.ZodType<string>>(
 		value: string,
 		zodEnum: T,
 		defaultValue: z.infer<T>
@@ -197,7 +197,7 @@ export const validate = {
 			if (error instanceof z.ZodError) {
 				return {
 					isValid: false,
-					errors: error.errors.map((e) => `${e.path.join('.')}: ${e.message}`)
+					errors: error.issues.map((e) => `${e.path.join('.')}: ${e.message}`)
 				};
 			}
 			return { isValid: false, errors: ['Invalid data structure'] };
@@ -237,7 +237,7 @@ export const validate = {
 			if (error instanceof z.ZodError) {
 				return {
 					isValid: false,
-					errors: error.errors.map((e) => `${e.path.join('.')}: ${e.message}`)
+					errors: error.issues.map((e) => `${e.path.join('.')}: ${e.message}`)
 				};
 			}
 			return { isValid: false, errors: ['Invalid analysis data structure'] };

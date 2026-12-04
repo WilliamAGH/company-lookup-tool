@@ -33,7 +33,7 @@ export const openAiMessageSchema = z.object({
 	role: openAiRoleEnum,
 	content: nonEmptyStringSchema,
 	name: z.string().optional(),
-	function_call: z.record(z.any()).optional()
+	function_call: z.record(z.string(), z.unknown()).optional()
 });
 
 /**
@@ -61,7 +61,7 @@ export const openAiCompletionRequestSchema = z.object({
 	max_tokens: z.number().int().positive().optional(),
 	stream: z.boolean().optional().default(false),
 	functions: z.array(z.any()).optional(),
-	function_call: z.union([z.string(), z.record(z.any())]).optional()
+	function_call: z.union([z.string(), z.record(z.string(), z.unknown())]).optional()
 });
 
 /**
