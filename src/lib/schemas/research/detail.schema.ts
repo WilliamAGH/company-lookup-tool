@@ -20,7 +20,7 @@ import { dataConfidenceEnum, sourceTypeEnum, typeResearchDetailEnum } from './de
  */
 export const entityDetailSchema = z.object({
 	id: z.number().int().positive().optional(),
-	entity_id: z.string().uuid().optional(),
+	entity_id: z.guid().optional(),
 	type_research_detail: typeResearchDetailEnum,
 	data_confidence: dataConfidenceEnum,
 	source_type: sourceTypeEnum,

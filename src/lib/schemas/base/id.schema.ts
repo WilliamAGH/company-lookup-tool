@@ -16,7 +16,7 @@ import { z } from 'zod';
  * @example
  * const result = uuidSchema.safeParse('123e4567-e89b-12d3-a456-426614174000');
  */
-export const uuidSchema = z.string().uuid();
+export const uuidSchema = z.guid();
 
 /**
  * Nullable UUID validation schema
