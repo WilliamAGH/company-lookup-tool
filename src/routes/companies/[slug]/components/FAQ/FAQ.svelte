@@ -120,11 +120,11 @@
 	</section>
 
 	<!-- FAQ Categories -->
-	{#each faqCategories as category, categoryIndex}
+	{#each faqCategories as category, categoryIndex (categoryIndex)}
 		<section>
 			<h3 class="mb-4 text-xl font-semibold">{category.name}</h3>
 			<div class="space-y-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-				{#each category.questions as question, questionIndex}
+				{#each category.questions as question, questionIndex (questionIndex)}
 					<div class="border-b border-gray-200 pb-4 last:border-b-0 last:pb-0">
 						<button
 							class="flex w-full items-start justify-between text-left"

@@ -239,7 +239,7 @@
 
 			{#if isExpanded('')}
 				{#if Array.isArray(data)}
-					{#each data as item, index}
+					{#each data as item, index (index)}
 						{@const path = index.toString()}
 						<div
 							class="group ml-6 flex items-start rounded px-1 py-0.5 hover:bg-gray-100 dark:hover:bg-gray-800/50"
@@ -301,7 +301,7 @@
 
 						{#if isExpanded(path) && typeof item === 'object' && item !== null}
 							{#if Array.isArray(item)}
-								{#each item as subItem, subIndex}
+								{#each item as subItem, subIndex (subIndex)}
 									<div
 										class="group ml-12 flex items-start rounded px-1 py-0.5 hover:bg-gray-100 dark:hover:bg-gray-800/50"
 									>
@@ -356,7 +356,7 @@
 									</div>
 								{/each}
 							{:else}
-								{#each Object.entries(item) as [subKey, subValue], subIndex}
+								{#each Object.entries(item) as [subKey, subValue], subIndex (subKey)}
 									<div
 										class="group ml-12 flex items-start rounded px-1 py-0.5 hover:bg-gray-100 dark:hover:bg-gray-800/50"
 									>
@@ -423,7 +423,7 @@
 						{/if}
 					{/each}
 				{:else}
-					{#each Object.entries(data) as [key, value], index}
+					{#each Object.entries(data) as [key, value], index (key)}
 						{@const path = key}
 						<div
 							class="group ml-6 flex items-start rounded px-1 py-0.5 hover:bg-gray-100 dark:hover:bg-gray-800/50"
@@ -485,7 +485,7 @@
 
 						{#if isExpanded(path) && typeof value === 'object' && value !== null}
 							{#if Array.isArray(value)}
-								{#each value as item, itemIndex}
+								{#each value as item, itemIndex (itemIndex)}
 									<div
 										class="group ml-12 flex items-start rounded px-1 py-0.5 hover:bg-gray-100 dark:hover:bg-gray-800/50"
 									>
@@ -545,7 +545,7 @@
 									</div>
 								{/each}
 							{:else}
-								{#each Object.entries(value) as [subKey, subValue], subIndex}
+								{#each Object.entries(value) as [subKey, subValue], subIndex (subKey)}
 									<div
 										class="group ml-12 flex items-start rounded px-1 py-0.5 hover:bg-gray-100 dark:hover:bg-gray-800/50"
 									>

@@ -90,7 +90,7 @@
 
 		<!-- Product Cards -->
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-			{#each products as product}
+			{#each products as product, eachIndex (eachIndex)}
 				<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
 					<div class="h-48 w-full overflow-hidden bg-gray-200">
 						<img

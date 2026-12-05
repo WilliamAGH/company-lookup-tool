@@ -124,7 +124,7 @@
 </script>
 
 <div class="flex flex-wrap gap-3">
-	{#each Object.entries(processedLinks) as [type, url]}
+	{#each Object.entries(processedLinks) as [type, url] (type)}
 		{#if url && linkTypes[type]}
 			<a
 				href={url}

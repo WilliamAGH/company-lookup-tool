@@ -22,7 +22,7 @@
 
 <div class="border-b border-gray-200">
 	<nav class="-mb-px flex space-x-8" aria-label="Tabs">
-		{#each tabs as tab}
+		{#each tabs as tab (tab.id)}
 			<button
 				class="border-b-2 px-1 py-4 text-sm font-medium whitespace-nowrap {activeTab === tab.id
 					? 'border-blue-500 text-blue-600'

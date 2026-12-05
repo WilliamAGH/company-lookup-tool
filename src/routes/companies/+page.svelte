@@ -53,7 +53,7 @@
 		</div>
 	{:else if companies.length > 0}
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-			{#each companies as company}
+			{#each companies as company (company.slug)}
 				<a
 					href="/companies/{company.slug}"
 					class="block rounded-lg border border-gray-200 p-4 shadow-sm transition-shadow hover:shadow-md"

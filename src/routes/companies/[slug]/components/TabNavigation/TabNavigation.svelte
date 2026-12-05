@@ -61,7 +61,7 @@
 <div class="mb-6 hidden md:block">
 	<div class="border-b border-gray-200">
 		<nav class="-mb-px flex" aria-label="Company information tabs">
-			{#each tabs as tab}
+			{#each tabs as tab (tab.id)}
 				<button
 					class="cursor-pointer border-b-2 px-6 py-4 text-sm font-medium whitespace-nowrap focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none {activeTab ===
 					tab.id
@@ -112,7 +112,7 @@
 			tabindex="-1"
 		>
 			<div class="py-1" role="none">
-				{#each tabs as tab}
+				{#each tabs as tab (tab.id)}
 					<button
 						class="block w-full cursor-pointer px-4 py-2 text-left text-sm {activeTab === tab.id
 							? 'bg-gray-100 text-gray-900'

@@ -70,7 +70,7 @@
 	<div>
 		<h3 class="mb-4 text-lg font-semibold">Executive Team</h3>
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-			{#each executives as executive}
+			{#each executives as executive, eachIndex (eachIndex)}
 				<div
 					class="flex flex-col items-center rounded-lg border border-gray-200 bg-white p-4 text-center shadow-sm"
 				>
@@ -94,7 +94,7 @@
 	<div>
 		<h3 class="mb-4 text-lg font-semibold">Board of Directors</h3>
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-			{#each boardMembers as member}
+			{#each boardMembers as member, eachIndex (eachIndex)}
 				<div class="flex items-center rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
 					<div class="mr-4 h-12 w-12 overflow-hidden rounded-full">
 						<img

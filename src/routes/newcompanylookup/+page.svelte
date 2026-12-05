@@ -568,7 +568,7 @@
 						>
 							<h3 class="mb-3 font-semibold text-green-800 dark:text-green-300">Strengths</h3>
 							<ul class="space-y-2">
-								{#each jsonResponse.analysis.swot.strengths as strength}
+								{#each jsonResponse.analysis.swot.strengths as strength, eachIndex (eachIndex)}
 									<li class="flex items-start">
 										<span class="mt-1 mr-2 text-green-500">
 											<svg
@@ -605,7 +605,7 @@
 						>
 							<h3 class="mb-3 font-semibold text-red-800 dark:text-red-300">Weaknesses</h3>
 							<ul class="space-y-2">
-								{#each jsonResponse.analysis.swot.weaknesses as weakness}
+								{#each jsonResponse.analysis.swot.weaknesses as weakness, eachIndex (eachIndex)}
 									<li class="flex items-start">
 										<span class="mt-1 mr-2 text-red-500">
 											<svg
@@ -642,7 +642,7 @@
 						>
 							<h3 class="mb-3 font-semibold text-blue-800 dark:text-blue-300">Opportunities</h3>
 							<ul class="space-y-2">
-								{#each jsonResponse.analysis.swot.opportunities as opportunity}
+								{#each jsonResponse.analysis.swot.opportunities as opportunity, eachIndex (eachIndex)}
 									<li class="flex items-start">
 										<span class="mt-1 mr-2 text-blue-500">
 											<svg
@@ -679,7 +679,7 @@
 						>
 							<h3 class="mb-3 font-semibold text-yellow-800 dark:text-yellow-300">Threats</h3>
 							<ul class="space-y-2">
-								{#each jsonResponse.analysis.swot.threats as threat}
+								{#each jsonResponse.analysis.swot.threats as threat, eachIndex (eachIndex)}
 									<li class="flex items-start">
 										<span class="mt-1 mr-2 text-yellow-500">
 											<svg
@@ -812,7 +812,7 @@
 				<div class="mb-8 rounded-lg bg-white p-6 shadow-md dark:bg-gray-800">
 					<h2 class="mb-4 text-xl font-semibold">Product Lines</h2>
 					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						{#each jsonResponse.products.productLines as product}
+						{#each jsonResponse.products.productLines as product, eachIndex (eachIndex)}
 							<div
 								class="rounded-lg border border-gray-200 bg-gray-50 p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800/50"
 							>
@@ -876,7 +876,7 @@
 							<tbody
 								class="divide-y divide-gray-200 bg-white dark:divide-gray-700 dark:bg-gray-800"
 							>
-								{#each jsonResponse.products.competitors as competitor}
+								{#each jsonResponse.products.competitors as competitor, eachIndex (eachIndex)}
 									<tr>
 										<td
 											class="px-6 py-4 text-sm font-medium whitespace-nowrap text-gray-900 dark:text-white"
@@ -912,7 +912,7 @@
 				<div class="mb-8 rounded-lg bg-white p-6 shadow-md dark:bg-gray-800">
 					<h2 class="mb-4 text-xl font-semibold">Future Scenarios</h2>
 					<div class="space-y-4">
-						{#each jsonResponse.analysis.futureScenarios as scenario}
+						{#each jsonResponse.analysis.futureScenarios as scenario, eachIndex (eachIndex)}
 							<div
 								class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900/30"
 							>

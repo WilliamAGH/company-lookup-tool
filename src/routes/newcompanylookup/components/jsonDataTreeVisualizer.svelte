@@ -71,7 +71,7 @@
 		{#if isExpanded('')}
 			<div class="ml-6 border-l border-gray-300 pl-4 dark:border-gray-600">
 				{#if Array.isArray(data)}
-					{#each data as item, index}
+					{#each data as item, index (index)}
 						{@const path = index.toString()}
 						{#if matchesSearch(path, item) && matchesTypeFilter(item)}
 							<div class="mb-2" in:slide={{ duration: 150 }}>
@@ -135,7 +135,7 @@
 
 								{#if isExpanded(path) && typeof item === 'object' && item !== null}
 									<div class="ml-6 border-l border-gray-300 pl-4 dark:border-gray-600">
-										{#each Object.entries(item) as [key, value]}
+										{#each Object.entries(item) as [key, value] (key)}
 											{#if matchesSearch(`${path}.${key}`, value) && matchesTypeFilter(value)}
 												<div class="mb-2" in:slide={{ duration: 150 }}>
 													<div class="flex items-center">
@@ -216,7 +216,7 @@
 						{/if}
 					{/each}
 				{:else}
-					{#each Object.entries(data) as [key, value]}
+					{#each Object.entries(data) as [key, value] (key)}
 						{@const path = key}
 						{#if matchesSearch(path, value) && matchesTypeFilter(value)}
 							<div class="mb-2" in:slide={{ duration: 150 }}>
@@ -290,7 +290,7 @@
 								{#if isExpanded(path) && typeof value === 'object' && value !== null}
 									<div class="ml-6 border-l border-gray-300 pl-4 dark:border-gray-600">
 										{#if Array.isArray(value)}
-											{#each value as item, index}
+											{#each value as item, index (index)}
 												{#if matchesSearch(`${path}.${index}`, item) && matchesTypeFilter(item)}
 													<div class="mb-2" in:slide={{ duration: 150 }}>
 														<div class="flex items-center">
@@ -373,7 +373,7 @@
 												{/if}
 											{/each}
 										{:else}
-											{#each Object.entries(value) as [subKey, subValue]}
+											{#each Object.entries(value) as [subKey, subValue] (subKey)}
 												{#if matchesSearch(`${path}.${subKey}`, subValue) && matchesTypeFilter(subValue)}
 													<div class="mb-2" in:slide={{ duration: 150 }}>
 														<div class="flex items-center">

@@ -13,7 +13,7 @@
 	<div class="mb-8">
 		<h2 class="mb-4 text-2xl font-semibold">Related URLs</h2>
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-			{#each relatedUrls as url}
+			{#each relatedUrls as url, eachIndex (eachIndex)}
 				<a
 					href={url.url}
 					target="_blank"

@@ -121,7 +121,7 @@
 		<div class="mb-6 flex flex-wrap items-center justify-between">
 			<h2 class="text-2xl font-bold">Recent News</h2>
 			<div class="mt-2 flex flex-wrap gap-2 sm:mt-0">
-				{#each categories as category}
+				{#each categories as category, eachIndex (eachIndex)}
 					<button
 						class="rounded-full px-3 py-1 text-sm font-medium {selectedCategory === category
 							? 'bg-blue-600 text-white'
@@ -136,7 +136,7 @@
 
 		<!-- News Articles -->
 		<div class="space-y-6">
-			{#each filteredNews as article}
+			{#each filteredNews as article, eachIndex (eachIndex)}
 				<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
 					<div class="flex flex-col md:flex-row">
 						<div class="h-48 w-full overflow-hidden bg-gray-200 md:h-auto md:w-1/3">
@@ -193,7 +193,7 @@
 		<h2 class="mb-4 text-2xl font-bold">Press Releases</h2>
 		<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
 			<ul class="divide-y divide-gray-200">
-				{#each pressReleases as release}
+				{#each pressReleases as release, eachIndex (eachIndex)}
 					<li class="p-6">
 						<div class="mb-1 text-sm text-gray-500">{formatDate(new Date(release.date))}</div>
 						<h3 class="mb-2 text-lg font-semibold">

@@ -45,7 +45,7 @@
 </script>
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-	{#each metrics as metric}
+	{#each metrics as metric, eachIndex (eachIndex)}
 		<div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
 			<div class="mb-2 text-sm font-medium text-gray-500">{metric.label}</div>
 			<div class="flex items-end justify-between">

@@ -124,7 +124,7 @@
 			<div class="rounded-lg border border-green-200 bg-white p-6 shadow-sm">
 				<h3 class="mb-4 text-lg font-semibold text-green-700">Strengths</h3>
 				<ul class="space-y-2">
-					{#each swotAnalysis.strengths as strength}
+					{#each swotAnalysis.strengths as strength, eachIndex (eachIndex)}
 						<li class="flex items-start">
 							<span class="mt-1 mr-2 text-green-500">•</span>
 							<span>{strength}</span>
@@ -137,7 +137,7 @@
 			<div class="rounded-lg border border-red-200 bg-white p-6 shadow-sm">
 				<h3 class="mb-4 text-lg font-semibold text-red-700">Weaknesses</h3>
 				<ul class="space-y-2">
-					{#each swotAnalysis.weaknesses as weakness}
+					{#each swotAnalysis.weaknesses as weakness, eachIndex (eachIndex)}
 						<li class="flex items-start">
 							<span class="mt-1 mr-2 text-red-500">•</span>
 							<span>{weakness}</span>
@@ -150,7 +150,7 @@
 			<div class="rounded-lg border border-blue-200 bg-white p-6 shadow-sm">
 				<h3 class="mb-4 text-lg font-semibold text-blue-700">Opportunities</h3>
 				<ul class="space-y-2">
-					{#each swotAnalysis.opportunities as opportunity}
+					{#each swotAnalysis.opportunities as opportunity, eachIndex (eachIndex)}
 						<li class="flex items-start">
 							<span class="mt-1 mr-2 text-blue-500">•</span>
 							<span>{opportunity}</span>
@@ -163,7 +163,7 @@
 			<div class="rounded-lg border border-yellow-200 bg-white p-6 shadow-sm">
 				<h3 class="mb-4 text-lg font-semibold text-yellow-700">Threats</h3>
 				<ul class="space-y-2">
-					{#each swotAnalysis.threats as threat}
+					{#each swotAnalysis.threats as threat, eachIndex (eachIndex)}
 						<li class="flex items-start">
 							<span class="mt-1 mr-2 text-yellow-500">•</span>
 							<span>{threat}</span>
@@ -208,7 +208,7 @@
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-gray-200 bg-white">
-					{#each competitors as competitor}
+					{#each competitors as competitor, eachIndex (eachIndex)}
 						<tr>
 							<td class="px-6 py-4 font-medium whitespace-nowrap">{competitor.name}</td>
 							<td class="px-6 py-4 text-sm whitespace-nowrap text-gray-500">
@@ -227,7 +227,7 @@
 	<section>
 		<h2 class="mb-4 text-2xl font-bold">Industry Trends</h2>
 		<div class="space-y-4">
-			{#each industryTrends as trend}
+			{#each industryTrends as trend, eachIndex (eachIndex)}
 				<div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
 					<div class="flex flex-wrap items-center justify-between">
 						<h3 class="text-lg font-semibold">{trend.trend}</h3>

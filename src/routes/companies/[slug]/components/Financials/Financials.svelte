@@ -74,7 +74,7 @@
 						>
 							Metric
 						</th>
-						{#each financialStatements.years as year}
+						{#each financialStatements.years as year, eachIndex (eachIndex)}
 							<th
 								scope="col"
 								class="px-6 py-3 text-right text-xs font-medium tracking-wider text-gray-500 uppercase"
@@ -87,7 +87,7 @@
 				<tbody class="divide-y divide-gray-200 bg-white">
 					<tr>
 						<td class="px-6 py-4 font-medium whitespace-nowrap">Revenue</td>
-						{#each financialStatements.revenue as value}
+						{#each financialStatements.revenue as value, eachIndex (eachIndex)}
 							<td class="px-6 py-4 text-right text-sm whitespace-nowrap text-gray-500">
 								{formatFinancialNumber(value)}
 							</td>
@@ -95,7 +95,7 @@
 					</tr>
 					<tr>
 						<td class="px-6 py-4 font-medium whitespace-nowrap">Gross Profit</td>
-						{#each financialStatements.grossProfit as value}
+						{#each financialStatements.grossProfit as value, eachIndex (eachIndex)}
 							<td class="px-6 py-4 text-right text-sm whitespace-nowrap text-gray-500">
 								{formatFinancialNumber(value)}
 							</td>
@@ -103,7 +103,7 @@
 					</tr>
 					<tr>
 						<td class="px-6 py-4 font-medium whitespace-nowrap">Operating Income</td>
-						{#each financialStatements.operatingIncome as value}
+						{#each financialStatements.operatingIncome as value, eachIndex (eachIndex)}
 							<td class="px-6 py-4 text-right text-sm whitespace-nowrap text-gray-500">
 								{formatFinancialNumber(value)}
 							</td>
@@ -111,7 +111,7 @@
 					</tr>
 					<tr>
 						<td class="px-6 py-4 font-medium whitespace-nowrap">Net Income</td>
-						{#each financialStatements.netIncome as value}
+						{#each financialStatements.netIncome as value, eachIndex (eachIndex)}
 							<td class="px-6 py-4 text-right text-sm whitespace-nowrap text-gray-500">
 								{formatFinancialNumber(value)}
 							</td>
@@ -126,7 +126,7 @@
 	<section>
 		<h2 class="mb-4 text-2xl font-bold">Key Ratios</h2>
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-			{#each keyRatios as ratio}
+			{#each keyRatios as ratio, eachIndex (eachIndex)}
 				<div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
 					<div class="mb-2 text-sm font-medium text-gray-500">{ratio.name}</div>
 					<div class="text-2xl font-bold">{formatRatio(ratio.value)}</div>

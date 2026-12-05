@@ -87,7 +87,7 @@
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-gray-200 bg-white">
-					{#each officeLocations as office}
+					{#each officeLocations as office, eachIndex (eachIndex)}
 						<tr>
 							<td class="px-6 py-4 whitespace-nowrap">
 								<div class="font-medium">{office.city}</div>

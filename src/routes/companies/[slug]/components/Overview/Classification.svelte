@@ -41,7 +41,7 @@
 	<!-- Categories -->
 	<div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
 		<h3 class="mb-4 text-lg font-semibold">Industry Categories</h3>
-		{#each categories as category}
+		{#each categories as category, eachIndex (eachIndex)}
 			<div class="mb-3">
 				<div class="mb-1 flex justify-between">
 					<span class="text-sm font-medium">{category.name}</span>
@@ -58,7 +58,7 @@
 	<div class="lg:col-span-2">
 		<h3 class="mb-3 text-lg font-semibold">Related Tags</h3>
 		<div class="flex flex-wrap gap-2">
-			{#each tags as tag}
+			{#each tags as tag, eachIndex (eachIndex)}
 				<span
 					class="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-800"
 				>
