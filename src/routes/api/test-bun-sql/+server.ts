@@ -1,4 +1,3 @@
-
 // Verify database connection using proper query builder pattern
 export async function GET() {
 	try {
