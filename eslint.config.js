@@ -160,6 +160,18 @@ export default [
 							match: true
 						}
 					},
+					// Third-party wire-format names that this repository cannot rename:
+					// AWS S3 command inputs, the Window.Bun global, the OpenRouter HTTP-Referer
+					// header, and the environment variable names declared in src/env.ts.
+					{
+						selector: 'property',
+						format: null,
+						filter: {
+							regex:
+								'^(Bucket|Key|Bun|HTTP-Referer|PUBLIC_IMAGE_BASE_URL|S3_ENDPOINT|S3_ACCESS_KEY|S3_SECRET_KEY|S3_BUCKET_NAME)$',
+							match: true
+						}
+					},
 					// Allow snake_case only for properties that might match database columns
 					{
 						selector: 'property',
@@ -171,14 +183,15 @@ export default [
 		},
 		// Schema Architecture Rules
 		{
-			files: ['**/*.svelte', 'src/routes/**/*.ts', '!src/routes/**/*.server.ts'],
+			files: ['**/*.svelte', 'src/routes/**/*.ts'],
+			ignores: ['src/routes/**/*.server.ts'],
 			rules: {
 				'no-restricted-imports': [
 					'error',
 					{
 						patterns: [
 							{
-								group: ['$lib/schemas/**/*'],
+								group: ['#lib/schemas/**/*'],
 								importNames: ['*Schema', '*Enum'],
 								message:
 									'UI CODE TREE-SHAKING VIOLATION: Import types only in UI files, not schema objects.'
@@ -196,8 +209,8 @@ export default [
 					{
 						patterns: [
 							{ group: ['$app/*'], message: 'HYDRATION RISK: No SvelteKit imports in schemas.' },
-							{ group: ['$lib/server/*'], message: 'HYDRATION RISK: No server code in schemas.' },
-							{ group: ['$lib/client/*'], message: 'HYDRATION RISK: No client code in schemas.' }
+							{ group: ['#lib/server/*'], message: 'HYDRATION RISK: No server code in schemas.' },
+							{ group: ['#lib/client/*'], message: 'HYDRATION RISK: No client code in schemas.' }
 						]
 					}
 				]
@@ -216,20 +229,14 @@ export default [
 				'svelte/valid-compile': ['error', { ignoreWarnings: true }]
 			}
 		},
-		// Override for declaration files (.d.ts) - allow 'any' type
+		// Declaration files: type-aware rules at error severity
 		{
 			files: ['**/*.d.ts'],
+			languageOptions: { parserOptions: { projectService: true } },
 			rules: {
-				'@typescript-eslint/no-explicit-any': 'warn',
-				'@typescript-eslint/explicit-module-boundary-types': 'warn',
-				'@typescript-estlint/no-unecessary-type-assertion': 'warn'
-			}
-		},
-		// Temporarily downgrade each-key requirement to warning
-		{
-			files: ['**/*.svelte'],
-			rules: {
-				'svelte/require-each-key': 'warn'
+				'@typescript-eslint/no-explicit-any': 'error',
+				'@typescript-eslint/explicit-module-boundary-types': 'error',
+				'@typescript-eslint/no-unnecessary-type-assertion': 'error'
 			}
 		}
 	)
