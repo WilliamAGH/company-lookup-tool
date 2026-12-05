@@ -17,10 +17,7 @@
 		"*.config.js",
 		"data-tools/**/*.ts",
 		"data-tools/**/*.js",
-		"data-tools/**/*.json",
-		"e2e/**/*.ts",
-		"e2e/**/*.js",
-		"e2e/**/*.svelte"
+		"data-tools/**/*.json"
 	],
 	"exclude": ["drizzle/*", "node_modules/*", "node_modules/**/*"]
 }

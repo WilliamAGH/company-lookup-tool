@@ -36,9 +36,6 @@ Thumbs.db
 coverage
 test-results
 
-# Playwright
-playwright-report
-tests-examples
 
 # Misc
 README.md
@@ -53,3 +50,4 @@ tmp-*
 temp-*
 .temp/
 .tmp/
+.worktrees/

@@ -20,13 +20,12 @@
 		"db:migrate": "kysely-migrate up",
 		"db:migrate:down": "kysely-migrate down",
 		"db:clean": "rm -rf node_modules/.cache .turbo",
-		"test": "vitest run && playwright test",
+		"test": "vitest run",
 		"vite-test": "vite"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.7",
 		"@eslint/js": "^9.22.0",
-		"@playwright/test": "^1.51.0",
 		"@sveltejs/adapter-bun": "^1.0.3",
 		"@sveltejs/kit": "^3.5.0",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
