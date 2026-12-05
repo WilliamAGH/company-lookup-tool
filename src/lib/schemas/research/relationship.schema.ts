@@ -13,7 +13,7 @@
  */
 
 import { z } from 'zod';
-import { numericIdSchema, optionalUuidSchema } from '$lib/schemas/base/id.schema';
+import { numericIdSchema, optionalUuidSchema } from '#lib/schemas/base/id.schema.ts';
 
 // Lazy reference to entity schema to avoid circular dependencies
 const entitySchema = z.lazy(() => z.any());

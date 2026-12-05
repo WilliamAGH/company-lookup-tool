@@ -7,9 +7,9 @@
  * @link $lib/schemas/research/text.schema.ts - Source of truth schema
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { sql } from '../../../database/sql.server';
-import type { EntityText } from '$lib/schemas/research';
+import type { EntityText } from '#lib/schemas/research/index.ts';
 
 if (browser) {
 	throw new Error('Server-only module leaked to client!');

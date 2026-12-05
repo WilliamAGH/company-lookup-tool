@@ -11,13 +11,13 @@
  * @link $lib/schemas/research/entity_type_join.schema.ts - Source of truth schema for entity-type joins
  */
 
-import db from '$lib/server/db';
+import db from '#lib/server/db/index.ts';
 
 /**
  * Type import directly from the query file to maintain DRY principle and
  * ensure we're using types derived from the Zod schemas
  */
-import type { EntityTypeTag, EntityTypeTagsByCategory } from '$lib/server/db/queries/type_ref';
+import type { EntityTypeTag, EntityTypeTagsByCategory } from '#lib/server/db/queries/type_ref.ts';
 export type { EntityTypeTag, EntityTypeTagsByCategory };
 
 /**

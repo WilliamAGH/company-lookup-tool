@@ -1,5 +1,5 @@
-import type { Handle } from '@sveltejs/kit';
-import { initializeS3Client } from '$lib/utils/imagesS3.server';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { initializeS3Client } from '#lib/utils/imagesS3.server.ts';
 import dotenv from 'dotenv';
 
 // Load environment variables from .env file

@@ -6,9 +6,9 @@
  *
  * IMPORTANT: Always import schema objects and types from this file rather than from individual schema files:
  *
- * ✅ For types: import type { CompanyEntity, ProductEntity } from '$lib/schemas/research';
- * ✅ For schemas: import { entitySchema, productTypeEnum } from '$lib/schemas/research';
- * ❌ import { type CompanyEntity } from '$lib/schemas/research/entity.schema';
+ * ✅ For types: import type { CompanyEntity, ProductEntity } from '#lib/schemas/research/index.ts';
+ * ✅ For schemas: import { entitySchema, productTypeEnum } from '#lib/schemas/research/index.ts';
+ * ❌ import { type CompanyEntity } from '#lib/schemas/research/entity.schema.ts';
  *
  * @link src/lib/server/db/interface.ts - Database interfaces derived from these schemas
  * @link src/lib/server/db/queries/ - Query builders using these schemas

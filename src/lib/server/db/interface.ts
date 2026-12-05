@@ -9,14 +9,14 @@
  * @link $lib/server/db/kysely.ts - Kysely database instance
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 if (browser) {
 	throw new Error('Server-only module leaked to client!');
 }
 
 // Import types from Zod schemas
-import type { BaseEntity } from '$lib/schemas/research/entity.schema';
+import type { BaseEntity } from '#lib/schemas/research/entity.schema.ts';
 
 /**
  * Database schema for Kysely

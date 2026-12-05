@@ -12,8 +12,8 @@
  * @link $lib/schemas/research/text.schema.ts - Source of truth schema
  */
 
-import db from '$lib/server/db';
-import type { EntityText } from '$lib/schemas/research';
+import db from '#lib/server/db/index.ts';
+import type { EntityText } from '#lib/schemas/research/index.ts';
 
 // Re-export the EntityText type from the central schema
 export type { EntityText };

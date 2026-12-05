@@ -51,7 +51,7 @@
  *
  * @example
  * // In a company page component:
- * import { loadCompanyFavicon } from '$lib/utils/favicon.client';
+ * import { loadCompanyFavicon } from '#lib/utils/favicon.client.ts';
  *
  * onMount(() => {
  *   // Initialize favicon with company logo

@@ -1,17 +1,5 @@
-<!-- 
-  TabNavigation.svelte
-  
-  This component renders a horizontal tab bar for navigating between different sections
-  of the company detail page. It handles both desktop and mobile layouts.
-  
-  Features:
-  - Horizontal tab bar with active state styling
-  - Mobile-responsive design (converts to dropdown on small screens)
-  - Accessibility features (keyboard navigation, ARIA attributes)
-  - Integration with page routing via query parameters
--->
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 
 	// Props
@@ -38,9 +26,9 @@
 
 		// Otherwise handle internally
 		// Update URL with the new tab
-		const url = new URL($page.url);
+		const url = new URL(page.url.href);
 		url.searchParams.set('tab', tabId);
-		goto(url.toString(), { keepFocus: true, noScroll: true });
+		goto(url.toString(), { reset: false });
 		activeTab = tabId;
 	}
 
@@ -57,6 +45,18 @@
 	$: activeTabLabel = tabs.find((tab) => tab.id === activeTab)?.label || 'Overview';
 </script>
 
+<!-- 
+  TabNavigation.svelte
+  
+  This component renders a horizontal tab bar for navigating between different sections
+  of the company detail page. It handles both desktop and mobile layouts.
+  
+  Features:
+  - Horizontal tab bar with active state styling
+  - Mobile-responsive design (converts to dropdown on small screens)
+  - Accessibility features (keyboard navigation, ARIA attributes)
+  - Integration with page routing via query parameters
+-->
 <!-- Desktop tabs (hidden on mobile) -->
 <div class="mb-6 hidden md:block">
 	<div class="border-b border-gray-200">
@@ -99,7 +99,7 @@
 				fill-rule="evenodd"
 				d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
 				clip-rule="evenodd"
-			/>
+			></path>
 		</svg>
 	</button>
 
@@ -133,6 +133,4 @@
 </div>
 
 <!-- Tab content container -->
-<div class="tab-content">
-	<slot />
-</div>
+<div class="tab-content"><slot></slot></div>

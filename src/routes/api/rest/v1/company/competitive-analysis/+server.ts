@@ -16,17 +16,17 @@
  */
 
 import type { RequestEvent } from '@sveltejs/kit';
-import { apiHandler, errorResponse, successResponse } from '$lib/server/api/utils';
-import { processCompanyAnalysis } from '$data-tools/openai';
-import type { AnalysisData } from '$lib/schemas/research';
+import { apiHandler, errorResponse, successResponse } from '#lib/server/api/utils.ts';
+import { processCompanyAnalysis } from '#data-tools/openai.ts';
+import type { AnalysisData } from '#lib/schemas/research/index.ts';
 import {
 	convertLiteralNewlines as convertNewlines,
 	customStringify as stringifyWithNewlines
-} from '$lib/utils/prettifyJson.js';
+} from '#lib/utils/prettifyJson.js';
 import {
 	type OpenAIErrorDetails,
 	type OpenAIError as OpenAIAPIError
-} from '$lib/utils/openaiApi.js';
+} from '#lib/utils/openaiApi.js';
 
 /**
  * Main API handler for competitive analysis requests

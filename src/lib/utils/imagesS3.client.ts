@@ -14,14 +14,12 @@
  * @link src/lib/constants/placeholders.ts - Placeholder image definitions
  */
 
-import { env } from '$env/dynamic/public';
-import { PLACEHOLDERS, getPlaceholder } from '$lib/constants/placeholders';
-import { debugLog } from '$lib/utils/debug.client';
+import { PUBLIC_IMAGE_BASE_URL } from '$app/env/public';
+import { PLACEHOLDERS, getPlaceholder } from '#lib/constants/placeholders.ts';
+import { debugLog } from '#lib/utils/debug.client.ts';
 
 // Debug - log the environment variables
-debugLog('$env values in imagesS3.client.ts', {
-	PUBLIC_IMAGE_BASE_URL: env.PUBLIC_IMAGE_BASE_URL
-});
+debugLog('$env values in imagesS3.client.ts', { PUBLIC_IMAGE_BASE_URL });
 
 /**
  * Generate a public URL for an image using the configured base URL
@@ -74,7 +72,7 @@ export function getImageUrl(
 	const cleanPath = imagePath.startsWith('/') ? imagePath.substring(1) : imagePath;
 
 	// Construct the full URL
-	const baseUrl = env.PUBLIC_IMAGE_BASE_URL || '';
+	const baseUrl = PUBLIC_IMAGE_BASE_URL || '';
 	const finalUrl = `${baseUrl.replace(/\/$/, '')}/${cleanPath}`;
 
 	// Debug - log the constructed URL

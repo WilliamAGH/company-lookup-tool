@@ -9,8 +9,7 @@
  * @link src/lib/server/db/index.ts - Server database connection
  */
 import type { RequestEvent } from '@sveltejs/kit';
-import { json } from '@sveltejs/kit';
-import { sql, entityQueries } from '$lib/server/db';
+import { sql, entityQueries } from '#lib/server/db/index.ts';
 
 /**
  * Get diagnostic information about the database
@@ -101,6 +100,6 @@ export async function GET(event: RequestEvent) {
 			}
 		});
 	} else {
-		return json(debugInfo);
+		return Response.json(debugInfo);
 	}
 }

@@ -12,12 +12,12 @@
  * @link $lib/schemas/research/url.schema.ts - Source of truth schema
  */
 
-import db from '$lib/server/db';
-import type { EntityWebUrl } from '$lib/schemas/research';
+import db from '#lib/server/db/index.ts';
+import type { EntityWebUrl } from '#lib/schemas/research/index.ts';
 import { z } from 'zod';
 
 // Import the existing EntityWebUrl type from the Zod schema
-import { entityWebUrlSchema } from '$lib/schemas/research/url.schema';
+import { entityWebUrlSchema } from '#lib/schemas/research/url.schema.ts';
 
 /**
  * Related URL information schema derived from the EntityWebUrl schema

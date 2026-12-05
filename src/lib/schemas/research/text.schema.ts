@@ -13,7 +13,7 @@
  */
 
 import { z } from 'zod';
-import { numericIdSchema, optionalUuidSchema } from '$lib/schemas/base/id.schema';
+import { numericIdSchema, optionalUuidSchema } from '#lib/schemas/base/id.schema.ts';
 
 /**
  * Text content types from database

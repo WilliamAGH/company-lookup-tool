@@ -7,7 +7,6 @@
  * @link src/routes/api/debug/db/+server.ts - Database debug endpoint (separate functionality)
  * @link src/routes/api/rest/v1/research/company/+server.ts - Example API using these utilities
  */
-import { json } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
 
 /**
@@ -41,7 +40,7 @@ export function successResponse<T>(data: T, event?: RequestEvent) {
 		});
 	} else {
 		// Use regular json function for non-pretty output
-		return json({
+		return Response.json({
 			success: true,
 			data
 		} satisfies ApiResponse<T>);
@@ -84,7 +83,7 @@ export function errorResponse(
 		});
 	} else {
 		// Use regular json function for non-pretty output
-		return json(response, { status });
+		return Response.json(response, { status });
 	}
 }
 

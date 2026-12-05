@@ -9,7 +9,7 @@
  * @link https://bun.sh/docs/api/sql - Bun SQL documentation
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /**
  * Type for record objects returned from queries

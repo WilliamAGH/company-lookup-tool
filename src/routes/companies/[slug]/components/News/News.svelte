@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
 	import type { EnhancedCompanyData } from '../../types';
-	import { formatDate } from '$lib/utils/formatters';
+	import { formatDate } from '#lib/utils/formatters.ts';
 
 	// Props
 	// The company prop is required for type-checking but not currently used within the component

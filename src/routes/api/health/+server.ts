@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 
 /**
  * Health check endpoint for container orchestration and monitoring
@@ -9,7 +8,7 @@ import { json } from '@sveltejs/kit';
 export async function GET() {
 	const startTime = process.uptime();
 
-	return json(
+	return Response.json(
 		{
 			status: 'ok',
 			uptime: `${startTime.toFixed(2)}s`,

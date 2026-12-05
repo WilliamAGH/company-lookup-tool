@@ -14,11 +14,11 @@ import type {
 	ChatCompletion,
 	ChatCompletionCreateParams
 } from 'openai';
-import type { LLMModels } from '$lib/types/openaiApi';
+import type { LLMModels } from '#lib/types/openaiApi.js';
 import type { ApiCost } from '../types/openaiApi';
 
 // Re-export useful types
-export type { CompletionUsage, OpenAIErrorDetails, OpenAIError } from '$lib/types/openaiApi';
+export type { CompletionUsage, OpenAIErrorDetails, OpenAIError } from '#lib/types/openaiApi.js';
 
 // Import OpenRouter-specific utilities
 import {
@@ -26,7 +26,7 @@ import {
 	formatModelNameForOpenRouter,
 	prepareOpenRouterRequest,
 	processOpenRouterResponse
-} from '$data-tools/providers/openrouter';
+} from '#data-tools/providers/openrouter.ts';
 
 // Basic model configuration with reasonable defaults
 const defaultModelConfig = {
@@ -50,7 +50,7 @@ const llmModels: LLMModels = {
 
 // Import the model configuration from a consistent location
 try {
-	import('$data-tools/providers/llmModels.json')
+	import('#data-tools/providers/llmModels.json')
 		.then((module) => {
 			// Update the models from the imported data
 			Object.assign(llmModels, module.default);

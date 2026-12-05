@@ -5,7 +5,7 @@
  * using Bun's JSONC support, which allows comments and trailing commas.
  *
  * @example
- * import { loadConfig } from '$lib/utils/config';
+ * import { loadConfig } from '#lib/utils/config.ts';
  * const packageJson = await loadConfig('package.json');
  */
 

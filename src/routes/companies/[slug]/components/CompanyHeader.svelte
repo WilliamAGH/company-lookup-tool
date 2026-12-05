@@ -8,7 +8,7 @@
   - @link src/lib/utils/imagesS3.client.ts - For image URL generation and error handling
 -->
 <script lang="ts">
-	import { getImageUrl, handleImageError } from '$lib/utils/imagesS3.client';
+	import { getImageUrl, handleImageError } from '#lib/utils/imagesS3.client.ts';
 
 	// Props - company data passed from the parent
 	export let company: any;

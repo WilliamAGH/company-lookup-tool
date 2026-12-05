@@ -5,11 +5,11 @@ import {
 	isValidUuid,
 	notFoundError,
 	successResponse
-} from '$lib/server/api/utils';
-import db from '$lib/server/db';
-import type { CompanyEntity, EntityText } from '$lib/schemas/research';
-import type { EntityWebUrl } from '$lib/schemas/research';
-import type { EntityTypeTagsByCategory } from '$lib/server/db/queries/type_ref';
+} from '#lib/server/api/utils.ts';
+import db from '#lib/server/db/index.ts';
+import type { CompanyEntity, EntityText } from '#lib/schemas/research/index.ts';
+import type { EntityWebUrl } from '#lib/schemas/research/index.ts';
+import type { EntityTypeTagsByCategory } from '#lib/server/db/queries/type_ref.ts';
 
 // Import company object processors - use existing shared ones
 import { getEntityTypeData, categorizeEntityTypes } from '../sharedObjects/typeTagRef';

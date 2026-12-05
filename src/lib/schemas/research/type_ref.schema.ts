@@ -13,7 +13,7 @@
  */
 
 import { z } from 'zod';
-import { optionalUuidSchema } from '$lib/schemas/base/id.schema';
+import { optionalUuidSchema } from '#lib/schemas/base/id.schema.ts';
 
 /**
  * Common product type values

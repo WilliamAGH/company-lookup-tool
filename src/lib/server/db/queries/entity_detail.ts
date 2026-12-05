@@ -7,10 +7,10 @@
  * @link $lib/schemas/research/detail.schema.ts - Source of truth schema
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { sql } from '../../../database/sql.server';
-import type { EntityDetail } from '$lib/schemas/research';
-import type { UUID } from '$lib/schemas/base/id.schema';
+import type { EntityDetail } from '#lib/schemas/research/index.ts';
+import type { UUID } from '#lib/schemas/base/id.schema.ts';
 
 // Define table metadata inline
 const entityDetailTableInfo = {

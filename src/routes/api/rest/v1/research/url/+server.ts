@@ -1,8 +1,8 @@
-import db from '$lib/server/db';
+import db from '#lib/server/db/index.ts';
 import type { RequestEvent } from '@sveltejs/kit';
-import { apiHandler, errorResponse, successResponse } from '$lib/server/api/utils';
-import type { EntityWebUrl } from '$lib/schemas/research';
-import { sql } from '$lib/database/sql.server';
+import { apiHandler, errorResponse, successResponse } from '#lib/server/api/utils.ts';
+import type { EntityWebUrl } from '#lib/schemas/research/index.ts';
+import { sql } from '#lib/database/sql.server.ts';
 
 /**
  * API endpoint to fetch url data and related companies from the research database

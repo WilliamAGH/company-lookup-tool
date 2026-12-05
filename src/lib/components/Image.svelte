@@ -21,8 +21,8 @@
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getImageUrl, handleImageError } from '$lib/utils/imagesS3.client';
-	import { PLACEHOLDERS } from '$lib/constants/placeholders';
+	import { getImageUrl, handleImageError } from '#lib/utils/imagesS3.client.ts';
+	import { PLACEHOLDERS } from '#lib/constants/placeholders.ts';
 	import './Image.css';
 
 	// Props definition with types
@@ -35,7 +35,7 @@
 		lazy = true,
 		class: className = '',
 		style = ''
-	} = $props<{
+	}: {
 		src: string;
 		alt?: string;
 		width?: number;
@@ -44,17 +44,12 @@
 		lazy?: boolean;
 		class?: string;
 		style?: string;
-	}>();
+	} = $props();
 
 	// Internal state with proper reactivity
-	let imageUrl = $state(getImageUrl(src, { placeholder: fallback }));
+	let imageUrl = $derived(getImageUrl(src, { placeholder: fallback }));
 	let hasError = $state(false);
 	let imgElement: HTMLImageElement;
-
-	// Process the image URL whenever src or fallback changes
-	$effect(() => {
-		imageUrl = getImageUrl(src, { placeholder: fallback });
-	});
 
 	// Handle error if needed
 	function onErrorHandler(e: Event) {

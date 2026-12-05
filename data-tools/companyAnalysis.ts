@@ -107,8 +107,7 @@ async function analyzeCompany(
 		const analysisData = await processCompanyAnalysis(companyName, {
 			debug: enableDebug,
 			provider,
-			strategy: useMultiStep ? 'multi' : 'single',
-			tool_choice: { type: 'function' }
+			strategy: useMultiStep ? 'multi' : 'single'
 		});
 
 		// Print the analysis in a formatted way (CLI-specific functionality)

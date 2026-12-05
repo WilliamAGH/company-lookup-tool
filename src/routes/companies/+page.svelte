@@ -1,7 +1,7 @@
 <!-- Companies index page -->
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getImageUrl, handleImageError } from '$lib/utils/imagesS3.client';
+	import { getImageUrl, handleImageError } from '#lib/utils/imagesS3.client.ts';
 
 	// Type for company data
 	interface Company {

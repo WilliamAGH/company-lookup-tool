@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getImageFromS3 } from '$lib/utils/imagesS3.server';
+import { getImageFromS3 } from '#lib/utils/imagesS3.server.ts';
 import sharp from 'sharp';
 
 /**

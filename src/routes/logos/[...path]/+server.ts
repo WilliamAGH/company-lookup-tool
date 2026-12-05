@@ -25,9 +25,9 @@
  */
 
 // Import only what we need (remove env imports that cause linter errors)
-import { getImageUrl, imageExists } from '$lib/utils/imagesS3.server';
-import { PLACEHOLDERS } from '$lib/constants/placeholders';
-import { env as publicEnv } from '$env/dynamic/public';
+import { getImageUrl, imageExists } from '#lib/utils/imagesS3.server.ts';
+import { PLACEHOLDERS } from '#lib/constants/placeholders.ts';
+import { PUBLIC_IMAGE_BASE_URL } from '$app/env/public';
 import type { RequestEvent, RequestHandler } from '@sveltejs/kit';
 
 /**
@@ -59,7 +59,7 @@ export const GET: RequestHandler = async ({ params, fetch, setHeaders }: Request
 			originalPath,
 			s3ImagePath,
 			withoutLeadingSlash: path.startsWith('/') ? path.substring(1) : path,
-			PUBLIC_IMAGE_BASE_URL: publicEnv.PUBLIC_IMAGE_BASE_URL
+			PUBLIC_IMAGE_BASE_URL
 		});
 
 		// Check if the image exists in S3

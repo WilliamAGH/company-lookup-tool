@@ -13,7 +13,7 @@
  */
 
 import { z } from 'zod';
-import { optionalUuidSchema } from '$lib/schemas/base/id.schema';
+import { optionalUuidSchema } from '#lib/schemas/base/id.schema.ts';
 import { typeReferenceSchema } from './type_ref.schema';
 
 // Lazy reference to entity schema to avoid circular dependencies

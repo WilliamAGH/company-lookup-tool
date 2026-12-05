@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
 	import type { EnhancedCompanyData } from '../../types';
-	import { formatCurrency, formatPercentage } from '$lib/utils/formatters';
+	import { formatCurrency, formatPercentage } from '#lib/utils/formatters.ts';
 
 	// Props
 	export let company: EnhancedCompanyData;

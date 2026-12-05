@@ -1,27 +1,12 @@
-<!-- 
-  CLIENT-SIDE CODE
-  
-  This file contains the client-side UI component for the company detail page.
-  It receives data from the server-side load function and renders the UI.
-  
-  The page uses our S3 image handling system for company logos and favicons:
-  - @link src/lib/utils/imagesS3.client.ts - For client-side image URL generation
-  - @link src/lib/utils/imagesS3.server.ts - For the server-side image handling
-  - @link src/lib/utils/favicon.client.ts - For favicon handling utilities
-  - @link src/lib/constants/placeholders.ts - For placeholder definitions
-  
-  All rendering logic, conditional display, and image handling happens client-side.
--->
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import { page } from '$app/stores';
-	import { env } from '$env/dynamic/public';
+	import { PUBLIC_IMAGE_BASE_URL } from '$app/env/public';
 	import type { PageData } from './$types';
-	import { debugLog } from '$lib/utils/debug.client';
+	import { debugLog } from '#lib/utils/debug.client.ts';
 	import CompanyHeader from './components/CompanyHeader/CompanyHeader.svelte';
 	import TabNavigation from './components/TabNavigation/TabNavigation.svelte';
 	import NotFoundAlert from './components/NotFoundAlert.svelte';
-	import { loadCompanyFavicon, restoreDefaultFavicon } from '$lib/utils/favicon.client';
+	import { loadCompanyFavicon, restoreDefaultFavicon } from '#lib/utils/favicon.client.ts';
 
 	// Import tab content components
 	import Overview from './components/Overview/Overview.svelte';
@@ -43,17 +28,13 @@
 	// Debug the API response data with proper deep object logging
 	debugLog('API response data on company page', {
 		company,
-		imageFields: {
-			logoUrl: company.logoUrl
-		},
-		environment: {
-			PUBLIC_IMAGE_BASE_URL: env.PUBLIC_IMAGE_BASE_URL
-		}
+		imageFields: { logoUrl: company.logoUrl },
+		environment: { PUBLIC_IMAGE_BASE_URL }
 	});
 
 	onMount(() => {
 		// Load company favicon from S3
-		const s3BaseUrl = env.PUBLIC_IMAGE_BASE_URL || '';
+		const s3BaseUrl = PUBLIC_IMAGE_BASE_URL || '';
 		loadCompanyFavicon(company, s3BaseUrl);
 
 		// Listen for back/forward navigation events
@@ -85,6 +66,21 @@
 	}
 </script>
 
+<!-- 
+  CLIENT-SIDE CODE
+  
+  This file contains the client-side UI component for the company detail page.
+  It receives data from the server-side load function and renders the UI.
+  
+  The page uses our S3 image handling system for company logos and favicons:
+  - @link src/lib/utils/imagesS3.client.ts - For client-side image URL generation
+  - @link src/lib/utils/imagesS3.server.ts - For the server-side image handling
+  - @link src/lib/utils/favicon.client.ts - For favicon handling utilities
+  - @link src/lib/constants/placeholders.ts - For placeholder definitions
+  
+  All rendering logic, conditional display, and image handling happens client-side.
+-->
+
 <svelte:head>
 	<title>{company ? `${company.name} | Lookup Tool` : 'Company Not Found'}</title>
 	<!-- Default favicons - will be overridden by JavaScript when company logo loads successfully -->
@@ -109,7 +105,7 @@
 					fill-rule="evenodd"
 					d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
 					clip-rule="evenodd"
-				/>
+				></path>
 			</svg>
 			Back to Companies
 		</a>

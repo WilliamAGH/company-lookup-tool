@@ -11,12 +11,12 @@
   - External links (Website, GitHub, LinkedIn, etc.)
 -->
 <script lang="ts">
-	import { getImageUrl, handleImageError } from '$lib/utils/imagesS3.client';
+	import { getImageUrl, handleImageError } from '#lib/utils/imagesS3.client.ts';
 	import type { EnhancedCompanyData } from '../../types';
 	import CompanyExternalLinks from './CompanyExternalLinks.svelte';
 	import CompanyKeyMetrics from './CompanyKeyMetrics.svelte';
 	import { onMount } from 'svelte';
-	import { debugLog } from '$lib/utils/debug.client';
+	import { debugLog } from '#lib/utils/debug.client.ts';
 
 	// Props - company data passed from the parent
 	export let company: EnhancedCompanyData;

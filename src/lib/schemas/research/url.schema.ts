@@ -12,7 +12,7 @@
  */
 
 import { z } from 'zod';
-import { numericIdSchema, optionalUuidSchema } from '$lib/schemas/base/id.schema';
+import { numericIdSchema, optionalUuidSchema } from '#lib/schemas/base/id.schema.ts';
 
 /**
  * Valid URL types (verified from database)

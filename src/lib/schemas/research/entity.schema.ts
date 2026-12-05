@@ -12,7 +12,7 @@
  */
 
 import { z } from 'zod';
-import { nullableUuidSchema } from '$lib/schemas/base/id.schema';
+import { nullableUuidSchema } from '#lib/schemas/base/id.schema.ts';
 
 // Entity types enum
 export const entityTypes = [

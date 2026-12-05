@@ -12,10 +12,10 @@
  * @link src/lib/constants/placeholders.ts - Placeholder image definitions
  * @link src/hooks.server.ts - S3 client initialization
  */
+import { S3_ENDPOINT, S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET_NAME } from '$app/env/private';
 
-import { env } from '$env/dynamic/private';
-import { env as publicEnv } from '$env/dynamic/public';
-import { PLACEHOLDERS } from '$lib/constants/placeholders';
+import { PUBLIC_IMAGE_BASE_URL } from '$app/env/public';
+import { PLACEHOLDERS } from '#lib/constants/placeholders.ts';
 // Add type-only imports for TypeScript resolution
 import type { S3Client as S3ClientType } from '@aws-sdk/client-s3';
 import type { GetObjectCommandInput } from '@aws-sdk/client-s3';
@@ -68,17 +68,17 @@ let s3Client: S3ClientType | null = null;
  */
 export async function initializeS3Client(): Promise<void> {
 	try {
+		if (!S3_ACCESS_KEY || !S3_SECRET_KEY) {
+			throw new Error('S3 credentials are missing');
+		}
 		// Dynamically import the S3 SDK using ESM dynamic import
 		const { S3Client } = await import('@aws-sdk/client-s3');
 
 		// Use hardcoded defaults instead of disabled environment variables
 		s3Client = new S3Client({
-			endpoint: env.S3_ENDPOINT,
+			endpoint: S3_ENDPOINT,
 			region: 'us-east-1', // Hardcoded default instead of env.S3_REGION
-			credentials: {
-				accessKeyId: env.S3_ACCESS_KEY,
-				secretAccessKey: env.S3_SECRET_KEY
-			},
+			credentials: { accessKeyId: S3_ACCESS_KEY, secretAccessKey: S3_SECRET_KEY },
 			forcePathStyle: true // Hardcoded default instead of env.S3_FORCE_PATH_STYLE
 		});
 
@@ -140,8 +140,8 @@ export function getImageUrl(
 
 	// Otherwise just join the base URL with the path
 	const baseUrl =
-		publicEnv.PUBLIC_IMAGE_BASE_URL ||
-		(env.S3_ENDPOINT && env.S3_BUCKET_NAME ? `${env.S3_ENDPOINT}/${env.S3_BUCKET_NAME}` : '');
+		PUBLIC_IMAGE_BASE_URL ||
+		(S3_ENDPOINT && S3_BUCKET_NAME ? `${S3_ENDPOINT}/${S3_BUCKET_NAME}` : '');
 
 	return `${baseUrl.replace(/\/$/, '')}/${cleanPath}`;
 }
@@ -172,7 +172,7 @@ export async function getSignedImageUrlAsync(
 		const expiresIn = expiration || 3600; // 1 hour default
 
 		const command = new GetObjectCommand({
-			Bucket: env.S3_BUCKET_NAME,
+			Bucket: S3_BUCKET_NAME,
 			Key: imagePath
 		} as GetObjectCommandInput);
 
@@ -200,7 +200,7 @@ export async function imageExists(imagePath: string): Promise<boolean> {
 		const { GetObjectCommand } = await import('@aws-sdk/client-s3');
 
 		const command = new GetObjectCommand({
-			Bucket: env.S3_BUCKET_NAME,
+			Bucket: S3_BUCKET_NAME,
 			Key: imagePath.startsWith('/') ? imagePath.substring(1) : imagePath
 		} as GetObjectCommandInput);
 
@@ -255,7 +255,7 @@ export function getPublicImageUrl(imagePath: string | null | undefined): string 
 	const cleanPath = imagePath.startsWith('/') ? imagePath.substring(1) : imagePath;
 
 	// Construct the full URL
-	const baseUrl = publicEnv.PUBLIC_IMAGE_BASE_URL || '';
+	const baseUrl = PUBLIC_IMAGE_BASE_URL || '';
 	return `${baseUrl.replace(/\/$/, '')}/${cleanPath}`;
 }
 
@@ -279,7 +279,7 @@ export async function getImageFromS3(imagePath: string) {
 		const { GetObjectCommand } = await import('@aws-sdk/client-s3');
 
 		const command = new GetObjectCommand({
-			Bucket: env.S3_BUCKET_NAME,
+			Bucket: S3_BUCKET_NAME,
 			Key: imagePath.startsWith('/') ? imagePath.substring(1) : imagePath
 		} as GetObjectCommandInput);
 

@@ -19,10 +19,10 @@
 	import {
 		transformToEnhancedCompanyData,
 		createMockAnalysisData
-	} from '$data-tools/sharedUtils/dataProcessing';
-	import type { AnalysisData } from '$lib/server/db/research/schema';
-	import type { ApiResponse, ApiCost } from '$lib/types/openaiApi';
-	import { extractApiCost } from '$lib/utils/openaiApi';
+	} from '#data-tools/sharedUtils/dataProcessing.ts';
+	import type { AnalysisData } from '#lib/schemas/research/index.ts';
+	import type { ApiResponse, ApiCost } from '#lib/types/openaiApi.js';
+	import { extractApiCost } from '#lib/utils/openaiApi.ts';
 
 	// ===== UI Formatting Utilities =====
 

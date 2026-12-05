@@ -1,4 +1,4 @@
-FROM oven/bun:1.1.13 AS builder
+FROM oven/bun:1.4.0 AS builder
 
 WORKDIR /app
 
@@ -47,7 +47,7 @@ RUN mkdir -p /app/prod_node_modules && \
     bun install --frozen-lockfile --production
 
 # Production stage
-FROM oven/bun:1.1.13-slim
+FROM oven/bun:1.4.0-slim
 
 WORKDIR /app
 
@@ -78,6 +78,7 @@ ARG PUBLIC_ENVIRONMENT
 ENV NODE_ENV=${NODE_ENV}
 ENV HOST=${HOST}
 ENV BUN_PORT=${BUN_PORT:-3000}
+ENV PORT=${BUN_PORT:-3000}
 ENV PUBLIC_ENVIRONMENT=${PUBLIC_ENVIRONMENT}
 ENV PUBLIC_BUN_BASE_URL=${PUBLIC_BUN_BASE_URL}
 ENV PUBLIC_BUN_API_URL=${PUBLIC_BUN_API_URL}

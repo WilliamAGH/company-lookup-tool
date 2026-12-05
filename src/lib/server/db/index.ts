@@ -8,7 +8,7 @@
  * @link $lib/schemas/research/ - Source of truth schemas for all database entities
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 if (browser) {
 	throw new Error('Server-only module leaked to client!');
@@ -30,7 +30,7 @@ export { entityQueries, entityDetailQueries, typeRefQueries, textQueries, urlQue
  *
  * @example
  * ```typescript
- * import db from '$lib/server/db';
+ * import db from '#lib/server/db/index.ts';
  *
  * // Now use the imported functionality
  * const entity = await db.entity.getById('some-uuid');

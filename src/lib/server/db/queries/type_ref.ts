@@ -8,9 +8,9 @@
  * @link $lib/schemas/research/entity_type_join.schema.ts - Entity-type join schema
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { sql } from '../../../database/sql.server';
-import type { TypeReference } from '$lib/schemas/research';
+import type { TypeReference } from '#lib/schemas/research/index.ts';
 
 if (browser) {
 	throw new Error('Server-only module leaked to client!');
