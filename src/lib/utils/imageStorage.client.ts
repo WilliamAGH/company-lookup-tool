@@ -14,17 +14,17 @@
  */
 
 // Get the image base URL from environment variable
-const IMAGE_BASE_URL = import.meta.env.PUBLIC_IMAGE_BASE_URL || '';
+const imageBaseUrl = import.meta.env.PUBLIC_IMAGE_BASE_URL || '';
 
 /**
  * Default images to use as fallbacks when an image is missing
  */
-export const DEFAULT_IMAGES = {
-	COMPANY_LOGO: '/images/placeholders/no-company.svg',
-	FAVICON: '/images/placeholders/no-company.svg',
-	PLACEHOLDER: '/images/placeholders/no-avatar.svg',
-	PROFILE: '/images/placeholders/no-avatar.svg',
-	NEWS: '/images/placeholders/no-news.svg'
+export const defaultImages = {
+	companyLogo: '/images/placeholders/no-company.svg',
+	favicon: '/images/placeholders/no-company.svg',
+	placeholder: '/images/placeholders/no-avatar.svg',
+	profile: '/images/placeholders/no-avatar.svg',
+	news: '/images/placeholders/no-news.svg'
 };
 
 /**
@@ -58,7 +58,7 @@ export interface ImageObject {
 export function getImageUrl(filePath: string | null, defaultImage?: string): string {
 	// Return default image if filePath is null or empty
 	if (!filePath) {
-		return defaultImage || DEFAULT_IMAGES.PLACEHOLDER;
+		return defaultImage || defaultImages.placeholder;
 	}
 
 	// If it's already an absolute URL, return it as is
@@ -70,7 +70,7 @@ export function getImageUrl(filePath: string | null, defaultImage?: string): str
 	const path = filePath.startsWith('/') ? filePath.substring(1) : filePath;
 
 	// Combine the base URL with the path
-	return `${IMAGE_BASE_URL.replace(/\/+$/, '')}/${path}`;
+	return `${imageBaseUrl.replace(/\/+$/, '')}/${path}`;
 }
 
 /**
@@ -80,7 +80,7 @@ export function getImageUrl(filePath: string | null, defaultImage?: string): str
  * @returns URL to the logo or default company logo
  */
 export function getCompanyLogoUrl(logoPath: string | null): string {
-	return getImageUrl(logoPath, DEFAULT_IMAGES.COMPANY_LOGO);
+	return getImageUrl(logoPath, defaultImages.companyLogo);
 }
 
 /**
@@ -90,7 +90,7 @@ export function getCompanyLogoUrl(logoPath: string | null): string {
  * @returns URL to the favicon or default favicon
  */
 export function getCompanyFaviconUrl(faviconPath: string | null): string {
-	return getImageUrl(faviconPath, DEFAULT_IMAGES.FAVICON);
+	return getImageUrl(faviconPath, defaultImages.favicon);
 }
 
 /**
@@ -132,7 +132,7 @@ export function createImageSrcset(
 	if (!filePath.startsWith('http')) {
 		// Make sure path doesn't start with slash
 		const path = filePath.startsWith('/') ? filePath.substring(1) : filePath;
-		baseUrl = `${IMAGE_BASE_URL.replace(/\/+$/, '')}/${path}`;
+		baseUrl = `${imageBaseUrl.replace(/\/+$/, '')}/${path}`;
 	}
 
 	// Create the srcset string with different widths

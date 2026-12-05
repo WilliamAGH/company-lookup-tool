@@ -139,11 +139,14 @@ export function apiHandler<T>(handler: (event: RequestEvent) => Promise<T>) {
 				// Redirect to the dedicated debug endpoint
 				return new Response(null, {
 					status: 302,
-					headers: {
-						Location: `/api/debug/db?schema=research&${new URLSearchParams(
-							Object.fromEntries(event.url.searchParams.entries())
-						).toString()}`
-					}
+					headers: [
+						[
+							'Location',
+							`/api/debug/db?schema=research&${new URLSearchParams(
+								Object.fromEntries(event.url.searchParams.entries())
+							).toString()}`
+						]
+					]
 				});
 			}
 

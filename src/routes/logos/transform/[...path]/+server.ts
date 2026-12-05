@@ -92,11 +92,12 @@ export const GET: RequestHandler = async ({ params, setHeaders }) => {
 		// Set appropriate headers
 		setHeaders({
 			'Content-Type': contentType,
-			'Cache-Control': 'public, max-age=86400', // Cache for 1 day
-			ETag: `"${Buffer.from(imagePath).toString('base64')}_${transformType}_${size}"`
+			'Cache-Control': 'public, max-age=86400' // Cache for 1 day
 		});
 
-		return new Response(processedImage);
+		return new Response(processedImage, {
+			headers: [['ETag', `"${Buffer.from(imagePath).toString('base64')}_${transformType}_${size}"`]]
+		});
 	} catch (err) {
 		console.error('Image transformation error:', err);
 		throw error(500, 'Failed to transform image');

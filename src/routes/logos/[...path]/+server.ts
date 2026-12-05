@@ -26,7 +26,7 @@
 
 // Import only what we need (remove env imports that cause linter errors)
 import { getImageUrl, imageExists } from '#lib/utils/imagesS3.server.ts';
-import { PLACEHOLDERS } from '#lib/constants/placeholders.ts';
+import { placeholders } from '#lib/constants/placeholders.ts';
 import { PUBLIC_IMAGE_BASE_URL } from '$app/env/public';
 import type { RequestEvent, RequestHandler } from '@sveltejs/kit';
 
@@ -48,7 +48,7 @@ export const GET: RequestHandler = async ({ params, fetch, setHeaders }: Request
 			// Redirect to placeholder if no path provided
 			return new Response(null, {
 				status: 302,
-				headers: { Location: PLACEHOLDERS.COMPANY_LOGO }
+				headers: [['Location', placeholders.companyLogo]]
 			});
 		}
 
@@ -59,7 +59,7 @@ export const GET: RequestHandler = async ({ params, fetch, setHeaders }: Request
 			originalPath,
 			s3ImagePath,
 			withoutLeadingSlash: path.startsWith('/') ? path.substring(1) : path,
-			PUBLIC_IMAGE_BASE_URL
+			publicImageBaseUrl: PUBLIC_IMAGE_BASE_URL
 		});
 
 		// Check if the image exists in S3
@@ -72,7 +72,7 @@ export const GET: RequestHandler = async ({ params, fetch, setHeaders }: Request
 			// Redirect to a placeholder image
 			return new Response(null, {
 				status: 302,
-				headers: { Location: PLACEHOLDERS.COMPANY_LOGO }
+				headers: [['Location', placeholders.companyLogo]]
 			});
 		}
 
@@ -89,7 +89,7 @@ export const GET: RequestHandler = async ({ params, fetch, setHeaders }: Request
 			console.warn(`Failed to fetch image from S3: ${imageUrl}`);
 			return new Response(null, {
 				status: 302,
-				headers: { Location: PLACEHOLDERS.COMPANY_LOGO }
+				headers: [['Location', placeholders.companyLogo]]
 			});
 		}
 
@@ -116,7 +116,7 @@ export const GET: RequestHandler = async ({ params, fetch, setHeaders }: Request
 		// Redirect to placeholder on error
 		return new Response(null, {
 			status: 302,
-			headers: { Location: PLACEHOLDERS.COMPANY_LOGO }
+			headers: [['Location', placeholders.companyLogo]]
 		});
 	}
 };

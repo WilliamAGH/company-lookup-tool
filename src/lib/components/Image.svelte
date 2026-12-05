@@ -16,13 +16,13 @@
     alt="Logo" 
     width={150} 
     height={150}
-    fallback="COMPANY_LOGO" 
+    fallback="companyLogo" 
   />
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { getImageUrl, handleImageError } from '#lib/utils/imagesS3.client.ts';
-	import { PLACEHOLDERS } from '#lib/constants/placeholders.ts';
+	import { placeholders } from '#lib/constants/placeholders.ts';
 	import './Image.css';
 
 	// Props definition with types
@@ -31,7 +31,7 @@
 		alt = '',
 		width = 0,
 		height = 0,
-		fallback = 'DEFAULT',
+		fallback = 'default',
 		lazy = true,
 		class: className = '',
 		style = ''
@@ -40,7 +40,7 @@
 		alt?: string;
 		width?: number;
 		height?: number;
-		fallback?: keyof typeof PLACEHOLDERS | string;
+		fallback?: keyof typeof placeholders | string;
 		lazy?: boolean;
 		class?: string;
 		style?: string;

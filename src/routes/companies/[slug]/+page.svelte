@@ -29,7 +29,7 @@
 	debugLog('API response data on company page', {
 		company,
 		imageFields: { logoUrl: company.logoUrl },
-		environment: { PUBLIC_IMAGE_BASE_URL }
+		environment: { publicImageBaseUrl: PUBLIC_IMAGE_BASE_URL }
 	});
 
 	onMount(() => {

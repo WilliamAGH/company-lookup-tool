@@ -15,7 +15,7 @@
 import { S3_ENDPOINT, S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET_NAME } from '$app/env/private';
 
 import { PUBLIC_IMAGE_BASE_URL } from '$app/env/public';
-import { PLACEHOLDERS } from '#lib/constants/placeholders.ts';
+import { placeholders } from '#lib/constants/placeholders.ts';
 // Add type-only imports for TypeScript resolution
 import type { S3Client as S3ClientType } from '@aws-sdk/client-s3';
 import type { GetObjectCommandInput } from '@aws-sdk/client-s3';
@@ -72,10 +72,10 @@ export async function initializeS3Client(): Promise<void> {
 			throw new Error('S3 credentials are missing');
 		}
 		// Dynamically import the S3 SDK using ESM dynamic import
-		const { S3Client } = await import('@aws-sdk/client-s3');
+		const awsS3 = await import('@aws-sdk/client-s3');
 
 		// Use hardcoded defaults instead of disabled environment variables
-		s3Client = new S3Client({
+		s3Client = new awsS3.S3Client({
 			endpoint: S3_ENDPOINT,
 			region: 'us-east-1', // Hardcoded default instead of env.S3_REGION
 			credentials: { accessKeyId: S3_ACCESS_KEY, secretAccessKey: S3_SECRET_KEY },
@@ -102,25 +102,25 @@ export function getImageUrl(
 		size?: number;
 		useSignedUrl?: boolean;
 		expiration?: number;
-		placeholder?: keyof typeof PLACEHOLDERS | string;
+		placeholder?: keyof typeof placeholders | string;
 	} = {}
 ): string {
 	// If no image path provided, return placeholder
 	if (!imagePath) {
-		// If placeholder is specified and exists in PLACEHOLDERS
+		// If placeholder is specified and exists in placeholders
 		if (
 			options.placeholder &&
 			typeof options.placeholder === 'string' &&
-			options.placeholder in PLACEHOLDERS
+			options.placeholder in placeholders
 		) {
-			return PLACEHOLDERS[options.placeholder as keyof typeof PLACEHOLDERS];
+			return placeholders[options.placeholder as keyof typeof placeholders];
 		}
 		// If it's a direct path
 		if (options.placeholder && typeof options.placeholder === 'string') {
 			return options.placeholder;
 		}
 		// Default to company logo placeholder
-		return PLACEHOLDERS.COMPANY_LOGO;
+		return placeholders.companyLogo;
 	}
 
 	// Handle absolute URLs (might be already full URLs in the database)
@@ -160,18 +160,18 @@ export async function getSignedImageUrlAsync(
 ): Promise<string> {
 	if (!s3Client) {
 		console.warn('S3 client not initialized. Cannot generate signed URL.');
-		return PLACEHOLDERS.COMPANY_LOGO;
+		return placeholders.companyLogo;
 	}
 
 	try {
 		// Use dynamic imports instead of require
-		const { GetObjectCommand } = await import('@aws-sdk/client-s3');
+		const awsS3 = await import('@aws-sdk/client-s3');
 		const { getSignedUrl } = await import('@aws-sdk/s3-request-presigner');
 
 		// Use hardcoded default for expiration
 		const expiresIn = expiration || 3600; // 1 hour default
 
-		const command = new GetObjectCommand({
+		const command = new awsS3.GetObjectCommand({
 			Bucket: S3_BUCKET_NAME,
 			Key: imagePath
 		} as GetObjectCommandInput);
@@ -179,7 +179,7 @@ export async function getSignedImageUrlAsync(
 		return await getSignedUrl(s3Client, command, { expiresIn });
 	} catch (error) {
 		console.error('Error generating signed URL:', error);
-		return PLACEHOLDERS.COMPANY_LOGO;
+		return placeholders.companyLogo;
 	}
 }
 
@@ -197,9 +197,9 @@ export async function imageExists(imagePath: string): Promise<boolean> {
 
 	try {
 		// Use dynamic import instead of require
-		const { GetObjectCommand } = await import('@aws-sdk/client-s3');
+		const awsS3 = await import('@aws-sdk/client-s3');
 
-		const command = new GetObjectCommand({
+		const command = new awsS3.GetObjectCommand({
 			Bucket: S3_BUCKET_NAME,
 			Key: imagePath.startsWith('/') ? imagePath.substring(1) : imagePath
 		} as GetObjectCommandInput);
@@ -243,7 +243,7 @@ export function normalizeImagePath(filePath: string | null | undefined): string 
  */
 export function getPublicImageUrl(imagePath: string | null | undefined): string {
 	if (!imagePath) {
-		return PLACEHOLDERS.COMPANY_LOGO;
+		return placeholders.companyLogo;
 	}
 
 	// Handle absolute URLs
@@ -276,9 +276,9 @@ export async function getImageFromS3(imagePath: string) {
 
 	try {
 		// Use dynamic import instead of require
-		const { GetObjectCommand } = await import('@aws-sdk/client-s3');
+		const awsS3 = await import('@aws-sdk/client-s3');
 
-		const command = new GetObjectCommand({
+		const command = new awsS3.GetObjectCommand({
 			Bucket: S3_BUCKET_NAME,
 			Key: imagePath.startsWith('/') ? imagePath.substring(1) : imagePath
 		} as GetObjectCommandInput);

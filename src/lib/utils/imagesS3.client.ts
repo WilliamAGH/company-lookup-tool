@@ -15,11 +15,11 @@
  */
 
 import { PUBLIC_IMAGE_BASE_URL } from '$app/env/public';
-import { PLACEHOLDERS, getPlaceholder } from '#lib/constants/placeholders.ts';
+import { placeholders, getPlaceholder } from '#lib/constants/placeholders.ts';
 import { debugLog } from '#lib/utils/debug.client.ts';
 
 // Debug - log the environment variables
-debugLog('$env values in imagesS3.client.ts', { PUBLIC_IMAGE_BASE_URL });
+debugLog('$env values in imagesS3.client.ts', { publicImageBaseUrl: PUBLIC_IMAGE_BASE_URL });
 
 /**
  * Generate a public URL for an image using the configured base URL
@@ -38,7 +38,7 @@ export function getImageUrl(
 	imagePath: string | null | undefined,
 	options: {
 		size?: number;
-		placeholder?: keyof typeof PLACEHOLDERS | string;
+		placeholder?: keyof typeof placeholders | string;
 	} = {}
 ): string {
 	// Debug - log input parameters
@@ -46,20 +46,20 @@ export function getImageUrl(
 
 	// Handle placeholder for empty paths
 	if (!imagePath) {
-		// If placeholder is a key in our PLACEHOLDERS object, use that
+		// If placeholder is a key in our placeholders object, use that
 		if (
 			options.placeholder &&
 			typeof options.placeholder === 'string' &&
-			options.placeholder in PLACEHOLDERS
+			options.placeholder in placeholders
 		) {
-			return getPlaceholder(options.placeholder as keyof typeof PLACEHOLDERS);
+			return getPlaceholder(options.placeholder as keyof typeof placeholders);
 		}
 		// If it's a direct path string, use that
 		if (options.placeholder && typeof options.placeholder === 'string') {
 			return options.placeholder;
 		}
 		// Default to company logo placeholder
-		return PLACEHOLDERS.COMPANY_LOGO;
+		return placeholders.companyLogo;
 	}
 
 	// If it's already a complete URL, return it as is
@@ -89,20 +89,20 @@ export function getImageUrl(
  * Handle image loading errors by setting a fallback image
  *
  * @param event - The error event from the image
- * @param fallbackType - The type of placeholder to use (from PLACEHOLDERS), or direct path
+ * @param fallbackType - The type of placeholder to use (from placeholders), or direct path
  */
 export function handleImageError(
 	event: Event,
-	fallbackType: keyof typeof PLACEHOLDERS | string = 'COMPANY_LOGO'
+	fallbackType: keyof typeof placeholders | string = 'companyLogo'
 ): void {
 	const img = event.target as HTMLImageElement;
 
 	// Determine the fallback source
 	let fallbackSrc: string;
 
-	// If it's a key in our PLACEHOLDERS object
-	if (fallbackType in PLACEHOLDERS) {
-		fallbackSrc = getPlaceholder(fallbackType as keyof typeof PLACEHOLDERS);
+	// If it's a key in our placeholders object
+	if (fallbackType in placeholders) {
+		fallbackSrc = getPlaceholder(fallbackType as keyof typeof placeholders);
 	} else {
 		// Otherwise treat it as a direct path
 		fallbackSrc = fallbackType;

@@ -22,7 +22,7 @@ export type { CompletionUsage, OpenAIErrorDetails, OpenAIError } from '#lib/type
 
 // Import OpenRouter-specific utilities
 import {
-	OpenRouterProvider,
+	openRouterProvider,
 	formatModelNameForOpenRouter,
 	prepareOpenRouterRequest,
 	processOpenRouterResponse
@@ -70,7 +70,7 @@ const providers = {
 		apiKeyEnvVar: 'OPENAI_API_KEY',
 		headers: {}
 	},
-	openrouter: OpenRouterProvider
+	openrouter: openRouterProvider
 } as const;
 
 // Valid provider names for type safety

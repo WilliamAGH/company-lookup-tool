@@ -37,7 +37,7 @@ export interface OpenRouterProviderConfig {
 /**
  * OpenRouter provider configuration with API details
  */
-export const OpenRouterProvider = {
+export const openRouterProvider = {
 	name: 'OpenRouter',
 	baseUrl: 'https://openrouter.ai/api/v1',
 	apiKeyEnvVar: 'OPENROUTER_API_KEY',
@@ -110,7 +110,7 @@ export function prepareOpenRouterRequest(
 
 	// Add OpenRouter-specific configuration - ONLY using supported parameters
 	extendedConfig.provider = {
-		...OpenRouterProvider.defaultProviderConfig
+		...openRouterProvider.defaultProviderConfig
 	};
 
 	// Add additional no-stream signals that OpenRouter might respect

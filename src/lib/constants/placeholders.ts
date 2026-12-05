@@ -16,17 +16,17 @@
  * Placeholder image paths for use throughout the application
  * These are relative to the /static directory
  */
-export const PLACEHOLDERS = {
+export const placeholders = {
 	// Company-related placeholders
-	COMPANY_LOGO: '/images/placeholders/no-company.svg',
-	COMPANY_FAVICON: '/images/placeholders/no-company.svg',
+	companyLogo: '/images/placeholders/no-company.svg',
+	companyFavicon: '/images/placeholders/no-company.svg',
 
 	// Person and user placeholders
-	PERSON: '/images/placeholders/no-avatar.svg',
-	USER: '/images/placeholders/no-avatar.svg',
+	person: '/images/placeholders/no-avatar.svg',
+	user: '/images/placeholders/no-avatar.svg',
 
 	// Generic placeholders
-	DEFAULT: '/images/placeholders/no-company.svg'
+	default: '/images/placeholders/no-company.svg'
 };
 
 /**
@@ -35,16 +35,16 @@ export const PLACEHOLDERS = {
  * @param key - The placeholder type to retrieve
  * @returns The placeholder path or the default placeholder if key not found
  */
-export const getPlaceholder = (key: keyof typeof PLACEHOLDERS): string =>
-	PLACEHOLDERS[key] || PLACEHOLDERS.DEFAULT;
+export const getPlaceholder = (key: keyof typeof placeholders): string =>
+	placeholders[key] || placeholders.default;
 
 /**
  * Default width and height for placeholder images
  * Used for sizing placeholder images appropriately in the UI
  */
-export const PLACEHOLDER_SIZES = {
-	COMPANY_LOGO: { width: 150, height: 150 },
-	COMPANY_FAVICON: { width: 32, height: 32 },
-	PERSON: { width: 100, height: 100 },
-	USER: { width: 100, height: 100 }
+export const placeholderSizes = {
+	companyLogo: { width: 150, height: 150 },
+	companyFavicon: { width: 32, height: 32 },
+	person: { width: 100, height: 100 },
+	user: { width: 100, height: 100 }
 };

@@ -46,10 +46,10 @@
 				The getImageUrl() function turns this into a full URL using PUBLIC_IMAGE_BASE_URL.
 			-->
 			<img
-				src={getImageUrl(company.logoUrl, { placeholder: 'COMPANY_LOGO' })}
+				src={getImageUrl(company.logoUrl, { placeholder: 'companyLogo' })}
 				alt="{company.name || company.nameLegal} logo"
 				class="h-full w-full rounded-lg border border-gray-200 object-contain p-1 shadow-sm"
-				on:error={(e) => handleImageError(e, 'COMPANY_LOGO')}
+				on:error={(e) => handleImageError(e, 'companyLogo')}
 			/>
 		</div>
 

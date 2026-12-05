@@ -1,4 +1,3 @@
-
 /**
  * Health check endpoint for container orchestration and monitoring
  *
@@ -15,11 +14,11 @@ export async function GET() {
 			timestamp: new Date().toISOString()
 		},
 		{
-			headers: {
-				'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
-				Pragma: 'no-cache',
-				Expires: '0'
-			}
+			headers: [
+				['Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate'],
+				['Pragma', 'no-cache'],
+				['Expires', '0']
+			]
 		}
 	);
 }

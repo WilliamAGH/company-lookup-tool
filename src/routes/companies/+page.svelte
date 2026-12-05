@@ -65,7 +65,7 @@
 									src={getImageUrl(company.fileLogoSquare)}
 									alt="{company.nameBrand || company.nameLegal} logo"
 									class="h-full w-full object-contain"
-									on:error={(e) => handleImageError(e, 'COMPANY_LOGO')}
+									on:error={(e) => handleImageError(e, 'companyLogo')}
 								/>
 							</div>
 						{/if}
