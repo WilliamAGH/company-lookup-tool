@@ -20,7 +20,7 @@ import sharp from 'sharp';
  * - size: size in pixels (e.g. '16', '32', '180')
  * - path: original image path (same as used in /logos/[...path])
  */
-export const GET: RequestHandler = async ({ params, url, setHeaders }) => {
+export const GET: RequestHandler = async ({ params, setHeaders }) => {
 	try {
 		// Parse path components
 		const fullPath = params.path || '';

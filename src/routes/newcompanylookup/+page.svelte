@@ -12,10 +12,8 @@
 	 * @link src/lib/types/openaiApi.d.ts - OpenAI API types including response formats
 	 * @link src/lib/utils/openaiApi.ts - OpenAI utility functions
 	 */
-	import { onMount } from 'svelte';
 	import type { EnhancedCompanyData } from '../../routes/companies/[slug]/types';
 	import OpenAIResponseTable from './components/OpenAIResponseTable.svelte';
-	import ChromeStyleJsonViewer from './components/ChromeStyleJsonViewer.svelte';
 	import {
 		transformToEnhancedCompanyData,
 		createMockAnalysisData

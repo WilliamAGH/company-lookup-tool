@@ -6,7 +6,7 @@
 	import CompanyHeader from './components/CompanyHeader/CompanyHeader.svelte';
 	import TabNavigation from './components/TabNavigation/TabNavigation.svelte';
 	import NotFoundAlert from './components/NotFoundAlert.svelte';
-	import { loadCompanyFavicon, restoreDefaultFavicon } from '#lib/utils/favicon.client.ts';
+	import { loadCompanyFavicon } from '#lib/utils/favicon.client.ts';
 
 	// Import tab content components
 	import Overview from './components/Overview/Overview.svelte';

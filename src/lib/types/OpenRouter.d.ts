@@ -9,7 +9,6 @@
  * @module OpenRouter
  */
 
-import type { ChatCompletionCreateParams, ChatCompletion, ClientOptions } from 'openai';
 
 // === OpenRouter Provider Types ===
 

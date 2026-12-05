@@ -1,9 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import type { JsonObject, JsonValue } from '#lib/types/json.ts';
 	import JsonDataTreeVisualizer from './jsonDataTreeVisualizer.svelte';
 
 	// Props
-	export let data: any;
+	export let data: object | null;
+
+	// `data` is a parsed JSON response; interfaces without index signatures are not assignable to JsonValue.
+	$: tree = data as JsonValue;
 	export let title: string = 'Company Data Explorer';
 	export let initialExpandedDepth: number = 10; // Default to fully expanded
 
@@ -11,7 +15,6 @@
 	let expandedPaths = new Set<string>();
 	let searchQuery = '';
 	let filterType = 'All Types';
-	let expandedDepth = initialExpandedDepth;
 
 	// Type styling
 	const typeColors: Record<string, string> = {
@@ -25,10 +28,15 @@
 
 	// Initialize expanded paths based on initialExpandedDepth
 	onMount(() => {
-		expandInitialPaths(data, '', 0, initialExpandedDepth);
+		expandInitialPaths(tree, '', 0, initialExpandedDepth);
 	});
 
-	function expandInitialPaths(obj: any, path: string, currentDepth: number, maxDepth: number) {
+	function expandInitialPaths(
+		obj: JsonValue,
+		path: string,
+		currentDepth: number,
+		maxDepth: number
+	) {
 		if (currentDepth >= maxDepth) return;
 		if (!obj || typeof obj !== 'object') return;
 
@@ -55,6 +63,12 @@
 		}
 	}
 
+	$: dataObject = isJsonObject(tree) ? tree : null;
+
+	function isJsonObject(value: JsonValue): value is JsonObject {
+		return typeof value === 'object' && value !== null && !Array.isArray(value);
+	}
+
 	function toggleExpand(path: string) {
 		if (expandedPaths.has(path)) {
 			expandedPaths.delete(path);
@@ -69,7 +83,7 @@
 	}
 
 	function expandAll() {
-		const allPaths = getAllPaths(data);
+		const allPaths = getAllPaths(tree);
 		expandedPaths = new Set(allPaths);
 	}
 
@@ -77,7 +91,7 @@
 		expandedPaths = new Set(['']); // Keep only root expanded
 	}
 
-	function getAllPaths(obj: any, path: string = ''): string[] {
+	function getAllPaths(obj: JsonValue, path: string = ''): string[] {
 		if (!obj || typeof obj !== 'object') return [];
 
 		let paths = [path];
@@ -99,32 +113,18 @@
 		return paths;
 	}
 
-	function increaseDepth() {
-		expandedDepth++;
-		expandedPaths.clear();
-		expandInitialPaths(data, '', 0, expandedDepth);
-	}
-
-	function decreaseDepth() {
-		if (expandedDepth > 1) {
-			expandedDepth--;
-			expandedPaths.clear();
-			expandInitialPaths(data, '', 0, expandedDepth);
-		}
-	}
-
-	function getType(value: any): string {
+	function getType(value: JsonValue): string {
 		if (value === null || value === undefined) return 'null';
 		if (Array.isArray(value)) return 'array';
 		return typeof value;
 	}
 
-	function getValueClass(value: any): string {
+	function getValueClass(value: JsonValue): string {
 		const type = getType(value);
 		return typeColors[type] || 'text-gray-900 dark:text-white';
 	}
 
-	function formatValue(value: any): string {
+	function formatValue(value: JsonValue): string {
 		if (value === null || value === undefined) {
 			return 'null';
 		} else if (typeof value === 'string') {
@@ -134,16 +134,16 @@
 	}
 
 	// Get product name if available (for labeling)
-	function getProductName(item: any): string | null {
-		if (item && typeof item === 'object') {
-			if (item.product_name) return item.product_name;
-			if (item.name) return item.name;
+	function getProductName(item: JsonValue): string | null {
+		if (item && typeof item === 'object' && !Array.isArray(item)) {
+			if (typeof item.product_name === 'string' && item.product_name) return item.product_name;
+			if (typeof item.name === 'string' && item.name) return item.name;
 		}
 		return null;
 	}
 
 	// Search functionality
-	function matchesSearch(path: string, value: any): boolean {
+	function matchesSearch(path: string, value: JsonValue): boolean {
 		if (!searchQuery) return true;
 
 		const searchLower = searchQuery.toLowerCase();
@@ -166,7 +166,7 @@
 	}
 
 	// Type filtering
-	function matchesTypeFilter(value: any): boolean {
+	function matchesTypeFilter(value: JsonValue): boolean {
 		if (filterType === 'All Types') return true;
 
 		const type = getType(value);
@@ -187,7 +187,7 @@
 
 	// Copy to clipboard functionality
 	function copyToClipboard() {
-		const jsonString = JSON.stringify(data, null, 2);
+		const jsonString = JSON.stringify(tree, null, 2);
 		navigator.clipboard
 			.writeText(jsonString)
 			.then(() => {
@@ -201,7 +201,7 @@
 
 	// Download JSON functionality
 	function downloadJSON() {
-		const jsonString = JSON.stringify(data, null, 2);
+		const jsonString = JSON.stringify(tree, null, 2);
 		const blob = new Blob([jsonString], { type: 'application/json' });
 		const url = URL.createObjectURL(blob);
 
@@ -217,10 +217,6 @@
 			URL.revokeObjectURL(url);
 		}, 100);
 	}
-
-	// Count total tokens and calculate cost
-	let totalTokens = data?._meta?.cost?.totalTokens || 1324;
-	let costUSD = data?._meta?.cost?.costUSD || 0.01324;
 </script>
 
 <!-- Modern Tableau-Style JSON Viewer -->
@@ -281,20 +277,22 @@
 	<!-- Data visualization header -->
 	<div class="flex items-center justify-between border-b border-gray-200 pb-2 dark:border-gray-700">
 		<div class="flex items-center space-x-2">
-			{#if data?.company}
+			{#if dataObject?.company}
 				<span
 					class="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800 dark:bg-blue-900 dark:text-blue-200"
 					>company</span
 				>
 			{/if}
-			{#if data?.products}
+			{#if dataObject?.products}
 				<span
 					class="rounded-full bg-purple-100 px-2 py-1 text-xs font-medium text-purple-800 dark:bg-purple-900 dark:text-purple-200"
 					>products</span
 				>
 			{/if}
-			{#if Array.isArray(data?.products)}
-				<span class="text-sm text-gray-500 dark:text-gray-400">{data.products.length} items</span>
+			{#if Array.isArray(dataObject?.products)}
+				<span class="text-sm text-gray-500 dark:text-gray-400"
+					>{dataObject.products.length} items</span
+				>
 			{/if}
 		</div>
 		<div class="flex items-center space-x-2">
@@ -343,7 +341,7 @@
 
 	<!-- Data tree visualization using the JsonDataTreeVisualizer component -->
 	<JsonDataTreeVisualizer
-		{data}
+		data={tree}
 		{searchQuery}
 		{filterType}
 		{expandedPaths}

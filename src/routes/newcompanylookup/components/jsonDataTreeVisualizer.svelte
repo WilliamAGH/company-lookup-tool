@@ -1,18 +1,19 @@
 <script lang="ts">
+	import type { JsonValue } from '#lib/types/json.ts';
 	import { slide } from 'svelte/transition';
 
 	// Props
-	export let data: any;
+	export let data: JsonValue;
 	export let searchQuery: string = '';
 	export let filterType: string = 'All Types';
 	export let expandedPaths: Set<string>;
-	export let getValueClass: (value: any) => string;
-	export let formatValue: (value: any) => string;
-	export let getProductName: (item: any) => string | null;
+	export let getValueClass: (value: JsonValue) => string;
+	export let formatValue: (value: JsonValue) => string;
+	export let getProductName: (item: JsonValue) => string | null;
 	export let toggleExpand: (path: string) => void;
 	export let isExpanded: (path: string) => boolean;
-	export let matchesSearch: (path: string, value: any) => boolean;
-	export let matchesTypeFilter: (value: any) => boolean;
+	export let matchesSearch: (path: string, value: JsonValue) => boolean;
+	export let matchesTypeFilter: (value: JsonValue) => boolean;
 </script>
 
 <!-- Data tree visualization -->
