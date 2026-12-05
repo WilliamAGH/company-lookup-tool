@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import type { ColorScheme } from '#lib/types/colorScheme.ts';
 
 	// Cookie name
 	const colorSchemeCookie = 'color-scheme';
 
 	// State with proper reactivity using Svelte 5 runes
-	let colorScheme = $state<App.ColorScheme>('system');
+	let colorScheme = $state<ColorScheme>('system');
 	let actualAppearance = $state<'light' | 'dark'>('light');
 	let isBrowser = $state(false);
 
@@ -28,7 +29,7 @@
 	}
 
 	// Separate function to apply theme after state has been updated
-	function applyThemeChange(scheme: App.ColorScheme) {
+	function applyThemeChange(scheme: ColorScheme) {
 		if (!isBrowser) return;
 
 		// Update DOM
@@ -59,7 +60,7 @@
 
 		try {
 			// Get scheme from document with error handling
-			const docScheme = document.documentElement.dataset.colorScheme as App.ColorScheme;
+			const docScheme = document.documentElement.dataset.colorScheme as ColorScheme;
 			if (docScheme) {
 				colorScheme = docScheme;
 			}

@@ -2,7 +2,7 @@
 // for information about these interfaces
 declare global {
 	namespace App {
-		type ColorScheme = 'light' | 'dark' | 'system';
+		type ColorScheme = import('#lib/types/colorScheme.ts').ColorScheme;
 
 		interface Locals {
 			user: import('#lib/server/auth').SessionValidationResult['user'];

@@ -1,4 +1,5 @@
 import type { Handle } from '@sveltejs/kit/hooks';
+import type { ColorScheme } from '#lib/types/colorScheme.ts';
 import { initializeS3Client } from '#lib/utils/imagesS3.server.ts';
 import dotenv from 'dotenv';
 
@@ -26,7 +27,7 @@ const colorSchemeCookie = 'color-scheme';
  */
 const handleColorScheme: Handle = async ({ event, resolve }) => {
 	// Get the color scheme from the cookie or default to 'system'
-	event.locals.colorScheme = (event.cookies.get(colorSchemeCookie) as App.ColorScheme) || 'system';
+	event.locals.colorScheme = (event.cookies.get(colorSchemeCookie) as ColorScheme) || 'system';
 
 	// Transform the HTML to inject the color scheme
 	const response = await resolve(event, {
